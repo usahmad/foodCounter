@@ -1,0 +1,83 @@
+TRANSLATIONS = {
+    "ru": {
+        "start_greeting": "Привет, {name}! 👋\n\nДобавь меня в группу, и я буду автоматически создавать опросы из меню обедов.\n\nКоманды:\n/report — отчёт за текущий месяц\n/report MM YYYY — отчёт за конкретный месяц",
+        "only_group": "Эта команда работает только в группе.",
+        "format_report": "Формат: /report или /report MM YYYY",
+        "format_report_example": "Формат: /report или /report MM YYYY\nПример: /report 10 2025",
+        "bad_month_year": "Неверный месяц или год.",
+        "no_orders": "📋 {month} {year}\n\nЗаказов не найдено.",
+        "report_title": "📋 Отчёт за {month} {year}\n",
+        "supplier_label": "🏪 @{supplier}:",
+        "order_line": "  {date} — {food} — {price} сум",
+        "supplier_total": "  💰 Итого: {total} сум ({count} заказов)\n",
+        "grand_total": "💰 Общий итог: {total} сум",
+        "order_count": "📦 Всего заказов: {count}",
+        "discount_line": "\n🏷 У тебя скидка {percent}%, к оплате: {total} сум",
+        "format_price": "Формат: /config_price 40000",
+        "price_set": "Фиксированная цена установлена: {price} сум",
+        "format_rate": "Формат: /config_rate 0.5",
+        "rate_range": "Ставка должна быть от 0 до 1. Пример: 0.5 = 50%",
+        "rate_set": "Ставка оплаты: {rate}%",
+        "price_deleted": "Фиксированная цена удалена.",
+        "rate_deleted": "Ставка сброшена на 100%.",
+        "format_reportblyat": "Формат: /reportblyat или /reportblyat MM YYYY",
+        "reportblyat_title": "📋 Отчёт за {month} {year}",
+        "user_line": "👤 {name}: {count} обедов",
+        "user_supplier": "   🏪 @{supplier}: {count} — {total} сум",
+        "user_total": "   💰 Итого: {total} сум",
+        "grand_total_full": "\n💰 Общая сумма: {total} сум",
+        "grand_total_discounted": "🏷 Со скидкой {percent}%: {total} сум",
+        "poll_question": "🍽 Что заказываете?",
+        "format_lang": "Формат: /config_lang ru или /config_lang uz",
+        "lang_set": "Язык установлен: {lang}",
+        "months": [
+            "", "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь",
+            "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь",
+        ],
+    },
+    "uz": {
+        "start_greeting": "Salom, {name}! 👋\n\nMeni guruhga qo'shing, men tushlik menyusidan avtomatik so'rovnoma yarataman.\n\nBuyruqlar:\n/report — joriy oy hisoboti\n/report MM YYYY — ma'lum oy hisoboti",
+        "only_group": "Bu buyruq faqat guruhda ishlaydi.",
+        "format_report": "Format: /report yoki /report MM YYYY",
+        "format_report_example": "Format: /report yoki /report MM YYYY\nMisol: /report 10 2025",
+        "bad_month_year": "Noto'g'ri oy yoki yil.",
+        "no_orders": "📋 {month} {year}\n\nBuyurtmalar topilmadi.",
+        "report_title": "📋 {month} {year} hisoboti\n",
+        "supplier_label": "🏪 @{supplier}:",
+        "order_line": "  {date} — {food} — {price} so'm",
+        "supplier_total": "  💰 Jami: {total} so'm ({count} buyurtma)\n",
+        "grand_total": "💰 Umumiy jami: {total} so'm",
+        "order_count": "📦 Jami buyurtmalar: {count}",
+        "discount_line": "\n🏷 Sizda {percent}% chegirma, to'lov: {total} so'm",
+        "format_price": "Format: /config_price 40000",
+        "price_set": "Belgilangan narx: {price} so'm",
+        "format_rate": "Format: /config_rate 0.5",
+        "rate_range": "Stavka 0 dan 1 gacha bo'lishi kerak. Misol: 0.5 = 50%",
+        "rate_set": "To'lov stavkasi: {rate}%",
+        "price_deleted": "Belgilangan narx o'chirildi.",
+        "rate_deleted": "Stavka 100% ga qaytarildi.",
+        "format_reportblyat": "Format: /reportblyat yoki /reportblyat MM YYYY",
+        "reportblyat_title": "📋 {month} {year} hisoboti",
+        "user_line": "👤 {name}: {count} ta tushlik",
+        "user_supplier": "   🏪 @{supplier}: {count} — {total} so'm",
+        "user_total": "   💰 Jami: {total} so'm",
+        "grand_total_full": "\n💰 Umumiy summa: {total} so'm",
+        "grand_total_discounted": "🏷 {percent}% chegirma bilan: {total} so'm",
+        "poll_question": "🍽 Nima buyurtma qilasiz?",
+        "format_lang": "Format: /config_lang ru yoki /config_lang uz",
+        "lang_set": "Til o'rnatildi: {lang}",
+        "months": [
+            "", "Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun",
+            "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr",
+        ],
+    },
+}
+
+
+def t(key: str, lang: str = "ru") -> str:
+    return TRANSLATIONS.get(lang, TRANSLATIONS["ru"]).get(key, TRANSLATIONS["ru"].get(key, key))
+
+
+def month_name(month: int, lang: str = "ru") -> str:
+    months = TRANSLATIONS.get(lang, TRANSLATIONS["ru"])["months"]
+    return months[month]
